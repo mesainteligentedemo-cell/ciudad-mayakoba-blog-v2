@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciudad Mayakoba - Blog</title>
+</head>
+<body>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #1a1a1a;
+    --secondary-color: #ffffff;
+    --accent-color: #d4af37;
+    --text-color: #333333;
+    --light-bg: #f5f5f5;
+    --border-color: #e0e0e0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+header {
+    background: var(--secondary-color);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo img {
+    height: 50px;
+    width: auto;
+}
+
+nav {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--accent-color);
+}
+
+.header-right {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.lang-toggle {
+    background: var(--primary-color);
+    color: var(--secondary-color);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.cta-button {
+    background: var(--primary-color);
+    color: var(--secondary-color);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.cta-button:hover {
+    background: var(--accent-color);
+    color: var(--primary-color);
+}
+
+.hero {
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.7), rgba(212, 175, 55, 0.3)), url('https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1200&h=400&fit=crop');
+    background-size: cover;
+    background-position: center;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--secondary-color);
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.hero p {
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+.converter-section {
+    background: var(--light-bg);
+    padding: 30px 40px;
+    margin: 40px auto;
+    border-radius: 8px;
+    max-width: 400px;
+}
+
+.converter-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-align: center;
+    color: var(--primary-color);
+}
+
+.converter-input {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.converter-input input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.converter-input select {
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.converter-result {
+    background: var(--secondary-color);
+    padding: 15px;
+    border-radius: 4px;
+    text-align: center;
+    font-weight: 600;
+    color: var(--accent-color);
+    font-size: 18px;
+}
+
+.blog-container {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 40px;
+}
+
+.section-title {
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.blog-card {
+    background: var(--secondary-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.blog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.blog-card-image {
+    width: 100%;
+    height: 250px;
+    background: var(--light-bg);
+    overflow: hidden;
+}
+
+.blog-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.blog-card:hover .blog-card-image img {
+    transform: scale(1.05);
+}
+
+.blog-card-content {
+    padding: 25px;
+}
+
+.blog-card-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.blog-card-excerpt {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.blog-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: #999;
+}
+
+footer {
+    background: var(--primary-color);
+    color: var(--secondary-color);
+    padding: 40px;
+    margin-top: 80px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.footer-section h3 {
+    margin-bottom: 15px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.footer-section a {
+    display: block;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 10px;
+    transition: color 0.3s;
+}
+
+.footer-section a:hover {
+    color: var(--accent-color);
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .blog-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .blog-container {
+        padding: 0 20px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+}
+</style>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">
+        <svg width="162" height="51" viewBox="0 0 162 51" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="10" y="35" font-size="28" font-weight="bold" fill="#1a1a1a">Ciudad Mayakoba</text>
+        </svg>
+    </div>
+    <nav>
+        <a href="#home">Inicio</a>
+        <a href="#desarrollos">Desarrollos</a>
+        <a href="#lifestyle">Lifestyle</a>
+        <a href="#blog">Blog</a>
+        <a href="#ubicacion">Ubicación</a>
+    </nav>
+    <div class="header-right">
+        <button class="lang-toggle">EN / ES</button>
+        <button class="cta-button">Agendar cita</button>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div>
+        <h1>Bienvenido a Ciudad Mayakoba</h1>
+        <p>Descubre el lujo y la naturaleza de Riviera Maya</p>
+    </div>
+</section>
+
+<!-- CONVERTER -->
+<section class="converter-section">
+    <div class="converter-title">Convertidor de Moneda</div>
+    <div class="converter-input">
+        <input type="number" id="amount" placeholder="100" value="100">
+        <select id="from">
+            <option value="USD">USD</option>
+            <option value="MXN">MXN</option>
+        </select>
+        <span style="padding: 10px;">=</span>
+        <select id="to">
+            <option value="MXN">MXN</option>
+            <option value="USD">USD</option>
+        </select>
+    </div>
+    <div class="converter-result" id="result">1,700 MXN</div>
+</section>
+
+<!-- BLOG -->
+<section class="blog-container">
+    <h2 class="section-title">Últimas del Blog</h2>
+    <div class="blog-grid">
+        <div class="blog-card">
+            <div class="blog-card-image">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&h=300&fit=crop" alt="Playa del Carmen secreta">
+            </div>
+            <div class="blog-card-content">
+                <h3 class="blog-card-title">Playa del Carmen secreta</h3>
+                <p class="blog-card-excerpt">Lugares poco conocidos para vivir la Riviera Maya diferente.</p>
+                <div class="blog-card-meta">
+                    <span>📅 27 Agosto del 2026</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="blog-card">
+            <div class="blog-card-image">
+                <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=500&h=300&fit=crop" alt="Playas más bonitas">
+            </div>
+            <div class="blog-card-content">
+                <h3 class="blog-card-title">Playas más bonitas</h3>
+                <p class="blog-card-excerpt">Descubre playas paradisíacas en Riviera Maya.</p>
+                <div class="blog-card-meta">
+                    <span>📅 14 Agosto del 2026</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="blog-card">
+            <div class="blog-card-image">
+                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&h=300&fit=crop" alt="Cenotes imperdibles">
+            </div>
+            <div class="blog-card-content">
+                <h3 class="blog-card-title">Cenotes imperdibles</h3>
+                <p class="blog-card-excerpt">Los mejores cenotes para visitar cerca de Playa del Carmen.</p>
+                <div class="blog-card-meta">
+                    <span>📅 21 Agosto del 2026</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="blog-card">
+            <div class="blog-card-image">
+                <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=500&h=300&fit=crop" alt="Guía rápida de Tulum">
+            </div>
+            <div class="blog-card-content">
+                <h3 class="blog-card-title">Guía rápida de Tulum</h3>
+                <p class="blog-card-excerpt">Tips básicos para disfrutar Tulum al máximo.</p>
+                <div class="blog-card-meta">
+                    <span>📅 12 Agosto del 2026</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="blog-card">
+            <div class="blog-card-image">
+                <img src="https://images.unsplash.com/photo-1500375592092-40eb3a35b242?w=500&h=300&fit=crop" alt="Qué hacer en Riviera Maya">
+            </div>
+            <div class="blog-card-content">
+                <h3 class="blog-card-title">Qué hacer en Riviera Maya</h3>
+                <p class="blog-card-excerpt">Actividades y experiencias para todos los gustos.</p>
+                <div class="blog-card-meta">
+                    <span>📅 18 Agosto del 2026</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="blog-card">
+            <div class="blog-card-image">
+                <img src="https://images.unsplash.com/photo-1504674900152-b8b80e7defa3?w=500&h=300&fit=crop" alt="Sabores del Caribe mexicano">
+            </div>
+            <div class="blog-card-content">
+                <h3 class="blog-card-title">Sabores del Caribe mexicano</h3>
+                <p class="blog-card-excerpt">Platillos y restaurantes típicos que debes probar.</p>
+                <div class="blog-card-meta">
+                    <span>📅 11 Agosto del 2026</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>Sobre Nosotros</h3>
+            <p style="color: rgba(255, 255, 255, 0.7); font-size: 14px;">Desarrollos inmobiliarios de lujo en Riviera Maya</p>
+        </div>
+        <div class="footer-section">
+            <h3>Links Rápidos</h3>
+            <a href="#about">Sobre nosotros</a>
+            <a href="#contact">Contacto</a>
+            <a href="#properties">Propiedades</a>
+        </div>
+        <div class="footer-section">
+            <h3>Legal</h3>
+            <a href="#privacy">Política de Privacidad</a>
+            <a href="#terms">Términos de Servicio</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>Copyright © 2025. Ciudad Mayakoba. Todos los derechos reservados.</span>
+    </div>
+</footer>
+
+<script>
+const exchangeRate = 17;
+
+function convert() {
+    const amount = parseFloat(document.getElementById('amount').value) || 0;
+    const from = document.getElementById('from').value;
+    const to = document.getElementById('to').value;
+
+    let result;
+    if (from === 'USD' && to === 'MXN') {
+        result = amount * exchangeRate;
+    } else if (from === 'MXN' && to === 'USD') {
+        result = amount / exchangeRate;
+    } else {
+        result = amount;
+    }
+
+    const currency = to === 'USD' ? 'USD' : 'MXN';
+    document.getElementById('result').textContent = result.toLocaleString('es-MX', {maximumFractionDigits: 2}) + ' ' + currency;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('amount').addEventListener('input', convert);
+    document.getElementById('from').addEventListener('change', convert);
+    document.getElementById('to').addEventListener('change', convert);
+    convert();
+});
+</script>
+
+</body>
+</html>
